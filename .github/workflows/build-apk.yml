@@ -30,7 +30,9 @@ jobs:
 
       - name: Preinstall stable build-tools
         run: |
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager "build-tools;35.0.0"
+          SDK="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK"
+          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root="$SDK" "build-tools;37.0.0"
 
       - name: Build APK
         run: |
