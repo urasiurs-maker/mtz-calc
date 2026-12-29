@@ -32,7 +32,8 @@ jobs:
         run: |
           SDK="$HOME/.buildozer/android/platform/android-sdk"
           mkdir -p "$SDK"
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root="$SDK" "build-tools;37.0.0"
+          yes | buildozer android debug || true
+          yes | "$SDK/tools/bin/sdkmanager" --sdk_root="$SDK" "build-tools;37.0.0"
           ls -la "$SDK/build-tools/"
 
       - name: Build APK
